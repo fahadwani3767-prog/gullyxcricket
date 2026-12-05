@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GullycricX | Player of the Year Tournament</title>
+<style>
+:root{--bg:#080b12;--panel:#111827;--panel2:#0d1421;--line:#263449;--text:#edf4ff;--muted:#91a3bb;--cyan:#32e6d0;--blue:#5594ff;--gold:#ffd166}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#102b3a 0,transparent 32%),radial-gradient(circle at 0% 30%,#172044 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+header{padding:28px 6vw 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-size:1.45rem;font-weight:900;letter-spacing:2px}.logo span{color:var(--cyan)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:.9rem}nav a:hover{color:var(--cyan)}
+.hero{padding:70px 6vw 55px;text-align:center}.eyebrow{color:var(--cyan);letter-spacing:4px;font-size:.75rem;font-weight:800}
+h1{font-size:clamp(2.5rem,8vw,5.5rem);line-height:1;margin:15px 0;background:linear-gradient(90deg,#fff,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:650px;margin:18px auto 0;line-height:1.7}
+.actions{margin-top:28px}.pill{display:inline-block;padding:12px 20px;border:1px solid var(--cyan);border-radius:30px;color:var(--cyan);text-decoration:none;font-weight:800;box-shadow:0 0 24px #32e6d022}
+section{padding:35px 6vw 55px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+h2{font-size:1.8rem;margin:0}.sub{color:var(--muted);font-size:.9rem;margin-top:7px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#151f30,#0d1420);border:1px solid var(--line);border-radius:18px;padding:20px;transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-5px);border-color:#32e6d088;box-shadow:0 12px 35px #0008}
+.card:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:#32e6d010;right:-55px;top:-55px}
+.player-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.number{color:var(--cyan);font-weight:900;font-size:.8rem;letter-spacing:2px}.role{color:var(--muted);font-size:.78rem;text-align:right}
+h3{font-size:1.35rem;margin:12px 0 4px}.fan{color:var(--gold);font-size:.82rem}
+.big{font-size:2rem;font-weight:900;margin:15px 0 3px}.big small{font-size:.75rem;color:var(--muted);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px}.stat{background:#080e18;border:1px solid #1d2a3d;border-radius:10px;padding:10px}.stat b{display:block;font-size:1.05rem}.stat span{font-size:.72rem;color:var(--muted)}
+.record-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.record{padding:16px;border:1px solid var(--line);background:var(--panel2);border-radius:14px}.record span{display:block;color:var(--muted);font-size:.78rem;margin-bottom:7px}.record b{font-size:1rem}
+.schedule{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}.match{border:1px solid var(--line);background:linear-gradient(145deg,#172338,#0c1320);padding:20px;border-radius:17px}.match-label{color:var(--cyan);font-size:.75rem;font-weight:900;letter-spacing:2px}.versus{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0;font-weight:900;font-size:1.08rem}.vs{color:var(--gold);font-size:.8rem}.match p{color:var(--muted);font-size:.82rem;margin:0}.winner{border-color:#ffd16688}
+.note{color:var(--muted);font-size:.82rem;line-height:1.6;margin-top:16px}
+footer{padding:28px 6vw;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.82rem}
+@media(max-width:600px){header{padding:20px 5vw}.hero{padding:55px 5vw 40px}section{padding:30px 5vw 42px}}
+</style>
+</head>
+<body>
+<header><div class="logo">GULLYCRIC<span>X</span></div><nav><a href="#players">Players</a><a href="#records">Records</a><a href="#tournament">Tournament</a><a href="#fans">Fan Corner</a></nav></header>
+<div class="hero"><div class="eyebrow">THE LOCAL CRICKET ARENA</div><h1>GULLYCRICX</h1><p>Player stats, unforgettable records and the battle for the crown at Zuhaib Private Ground.</p><div class="actions"><a class="pill" href="#tournament">VIEW PLAYER OF THE YEAR</a></div></div>
+
+<section id="players"><div class="section-head"><div><h2>Player Profiles</h2><div class="sub">The numbers behind the players</div></div></div><div class="grid" id="playerGrid"></div></section>
+<section id="records"><div class="section-head"><div><h2>Hall of Records</h2><div class="sub">Top performances and special achievements</div></div></div><div class="record-grid" id="recordGrid"></div></section>
+<section id="tournament"><div class="section-head"><div><h2>Player of the Year Tournament</h2><div class="sub">Four players. Two semi-finals. One champion.</div></div></div>
+<div class="schedule">
+<div class="match"><div class="match-label">SEMI-FINAL 1 · OPENING MATCH</div><div class="versus"><span>Salik</span><span class="vs">VS</span><span>Humzah</span></div><p>Winner advances to the final.</p></div>
+<div class="match"><div class="match-label">SEMI-FINAL 2 · OPENING MATCH</div><div class="versus"><span>Fahad</span><span class="vs">VS</span><span>Zuhaib</span></div><p>Winner advances to the final.</p></div>
+<div class="match winner"><div class="match-label">GRAND FINAL · PLAYER OF THE YEAR</div><div class="versus"><span>Winner SF1</span><span class="vs">VS</span><span>Winner SF2</span></div><p>The winner is crowned Player of the Year.</p></div>
+</div><p class="note">Match dates and start times have not been added yet. The two opening matches are the semi-finals; their winners meet in the grand final.</p></section>
+<section id="fans"><div class="section-head"><div><h2>Fan Corner & Awards</h2><div class="sub">Team loyalties and season shout-outs</div></div></div><div class="grid">
+<div class="card"><div class="number">FAN CORNER</div><h3>Fahad</h3><div class="fan">Royal Challengers Bengaluru (RCB)</div></div>
+<div class="card"><div class="number">FAN CORNER</div><h3>Humzah</h3><div class="fan">Mumbai Indians (MI)</div></div>
+<div class="card"><div class="number">FAN CORNER</div><h3>Salik</h3><div class="fan">Chennai Super Kings (CSK)</div></div>
+<div class="card"><div class="number">FAN CORNER</div><h3>Moomin</h3><div class="fan">Pakistan cricket fan</div></div>
+<div class="card"><div class="number">FAN CORNER</div><h3>Zuhaib</h3><div class="fan">Mumbai Indians (MI)</div></div>
+<div class="card"><div class="number">SPECIAL AWARD</div><h3>Cheater of the Year</h3><div class="fan">Abrar 🏆</div></div>
+</div></section>
+<section><div class="section-head"><div><h2>Home Ground</h2><div class="sub">The home of GullycricX cricket</div></div></div><div class="card"><div class="number">OFFICIAL GROUND</div><h3>Zuhaib Private Ground</h3><p class="note">The venue for the Player of the Year Tournament.</p></div></section>
+<footer>© GullycricX · Built for the love of cricket</footer>
+<script>
+const players=[
+{name:"Humzah",runs:"4,878",centuries:7,halves:26,doubles:3,wickets:201,economy:"6.99",role:"Right-handed batsman",fan:"MI fan"},
+{name:"Zuhaib",runs:"3,568",centuries:1,halves:17,doubles:0,wickets:127,economy:"7.87",role:"Right-arm fast bowler",fan:"MI fan"},
+{name:"Salik",runs:"1,027",centuries:1,halves:15,doubles:0,wickets:212,economy:"8.63",role:"Right-arm fast bowler",fan:"CSK fan"},
+{name:"Fahad",runs:"—",centuries:4,halves:23,doubles:1,wickets:203,economy:"6.75",role:"Right-arm fast bowler",fan:"RCB fan"},
+{name:"Moomin",runs:"78",centuries:0,halves:0,doubles:0,wickets:2,economy:"9.00",role:"Role not provided",fan:"Pakistan fan"},
+{name:"Abrar",runs:"1,868",centuries:8,halves:29,doubles:4,wickets:"—",economy:"—",role:"Not provided",fan:"Fan details not provided"}
+];
+document.getElementById("playerGrid").innerHTML=players.map((p,i)=>`<article class="card"><div class="player-top"><span class="number">PLAYER 0${i+1}</span><span class="role">${p.role}</span></div><h3>${p.name}</h3><div class="fan">${p.fan}</div><div class="big">${p.runs}<small> RUNS</small></div><div class="stats"><div class="stat"><b>${p.centuries}</b><span>Centuries</span></div><div class="stat"><b>${p.halves}</b><span>Half-centuries</span></div><div class="stat"><b>${p.doubles}</b><span>Double-centuries</span></div><div class="stat"><b>${p.wickets}</b><span>Wickets</span></div><div class="stat"><b>${p.economy}</b><span>Economy</span></div></div></article>`).join("");
+const records=[
+["Highest score","Humzah · 456"],["Most wickets in a day","Fahad · 17"],["Fastest ball","Salik · 126.8 km/h"],["Best spinner","Zuhaib"],
+["Most runs in an over · Tie","Humzah batting vs Salik bowling · 36"],["Most runs in an over · Tie","Fahad batting vs Salik bowling · 36"],
+["Fastest half-century · Tie","Humzah & Fahad · 9 balls"],["Fastest century · Tie","Fahad & Humzah · 18 balls"],
+["Fastest double-century","Humzah · 28 balls"],["Fastest five-wicket haul","Fahad · 4.3 overs"]
+];
+document.getElementById("recordGrid").innerHTML=records.map(r=>`<div class="record"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
+</script>
+</body></html>
